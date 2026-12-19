@@ -1,0 +1,9 @@
+TCP connect scan of 127.0.0.1 — 28 ports, 0.09s
+(Python connect() scan of own machine; not Nmap output.)
+
+PORT      STATE   SERVICE HINT                BANNER
+3100/tcp  open    http-alt (dev server)       HTTP/1.1 200 OK
+3109/tcp  open    http-alt (dev server)       HTTP/1.1 200 OK
+40001/tcp open    unknown (local tooling)     
+
+25 ports closed/filtered (connect refused or timed out).

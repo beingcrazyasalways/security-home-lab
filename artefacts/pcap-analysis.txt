@@ -1,0 +1,28 @@
+Packets: 12
+Protocol hierarchy:
+  TCP        7
+  HTTP       7
+  UDP        5
+  DNS        5
+
+DNS queries (4):
+  example.lab
+  mfrgg2dfmztw6ytboi3damjrgq2tmnzzgq3tknjthe2dknzygq.tunnel.example.lab  <-- long label
+  nbswy3dpeb2gs3tbnfxgq2lbnrsxg43fmfrgg2dfmztw6ytboi.tunnel.example.lab  <-- long label
+  ojqws3tbnfxgq2lbnrsxg43fmfrgg2dfmztw6ytboijqws3tbn.tunnel.example.lab  <-- long label
+
+TCP streams with payload: 1
+  Stream 192.0.2.10:49152 <-> 198.51.100.53:80
+    [192.0.2.10] GET /admin HTTP/1.1
+    [192.0.2.10] Host: example.lab
+    [192.0.2.10] Authorization: Basic bGFidXNlcjpsYWJwYXNzMTIz
+    [192.0.2.10] User-Agent: lab-browser
+    [198.51.100.53] HTTP/1.1 200 OK
+    [198.51.100.53] Content-Length: 5
+    [198.51.100.53] hello
+
+Findings (4):
+  ! DNS tunnelling pattern: label length 50 in 'mfrgg2dfmztw6ytboi3damjrgq2tmnzzgq3tknjthe2dknzygq.tunnel.example.lab'
+  ! DNS tunnelling pattern: label length 50 in 'nbswy3dpeb2gs3tbnfxgq2lbnrsxg43fmfrgg2dfmztw6ytboi.tunnel.example.lab'
+  ! DNS tunnelling pattern: label length 50 in 'ojqws3tbnfxgq2lbnrsxg43fmfrgg2dfmztw6ytboijqws3tbn.tunnel.example.lab'
+  ! Plaintext HTTP Basic credentials from 192.0.2.10: 'labuser:labpass123' (base64 is encoding, not encryption)
